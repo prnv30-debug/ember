@@ -57,9 +57,12 @@ export function PixelPortrait({ seed, name, size = 96 }: PixelPortraitProps) {
 
   return (
     <div
+      tabIndex={0}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="inline-block border border-[var(--rule-color)] bg-[var(--paper)] shrink-0"
+      onFocus={() => setHovered(true)}
+      onBlur={() => setHovered(false)}
+      className="inline-block border border-[var(--rule-color)] bg-[var(--paper)] shrink-0 cursor-pointer"
       style={{ width: size, height: size }}
     >
       <svg

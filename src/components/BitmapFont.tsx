@@ -25,7 +25,7 @@ export function BitmapWordmark({
       className={
         fullWidth
           ? `w-full h-auto block ${className}`
-          : `w-[210px] h-[21.6px] md:w-[262.5px] md:h-[27px] block ${className}`
+          : `w-[168px] sm:w-[210px] md:w-[262.5px] h-auto block ${className}`
       }
       shapeRendering="crispEdges"
     >
@@ -121,7 +121,7 @@ export function BitmapCanvasDisplay({
         type="button"
         onClick={onClick}
         aria-label={ariaLabel ?? `Display ${text}, activate to cycle`}
-        className={`w-full ${aspectClass} block bg-transparent border-0 p-0 cursor-pointer relative`}
+        className={`w-full ${aspectClass} block bg-transparent border-0 p-0 cursor-pointer relative hover:opacity-90 active:translate-y-px`}
       >
         <canvas ref={canvasRef} className="w-full h-full block" />
       </button>

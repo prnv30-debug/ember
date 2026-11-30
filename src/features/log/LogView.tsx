@@ -203,7 +203,7 @@ export function LogView() {
                   value={slipNote}
                   onChange={(e) => setSlipNote(e.target.value)}
                   placeholder="Back-to-back calls, skipped cold water"
-                  className="w-full h-11 px-3 border border-[var(--ink)] bg-[var(--paper)] t-small"
+                  className="input-swiss"
                 />
               </label>
 
@@ -271,8 +271,20 @@ export function LogView() {
 
           <div className="col-5-12 overflow-x-auto">
             {filteredLogs.length === 0 ? (
-              <div className="border border-[var(--ink)] p-8 t-small">
-                No entries in this filter yet.
+              <div className="border border-[var(--ink)] p-8 space-y-4">
+                <p className="t-lead">No entries in this filter yet.</p>
+                <p className="t-small t-muted">
+                  Try switching back to all logs or capture an urge above in two taps.
+                </p>
+                {filter !== 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => setFilter('all')}
+                    className="btn-outline btn-sm"
+                  >
+                    Show all entries
+                  </button>
+                )}
               </div>
             ) : (
               <table className="w-full border-collapse border-t border-[var(--ink)] text-left">

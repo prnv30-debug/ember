@@ -458,7 +458,42 @@ html.motion-on .btn-primary::before {
   color: var(--bg);
 }
 
+.btn-outline[aria-pressed="true"] {
+  background-color: var(--fg);
+  color: var(--bg);
+}
+
 .btn-outline:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-outline:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Danger Button */
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 20px;
+  background-color: var(--danger);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: var(--ink);
+  color: var(--danger);
+}
+
+.btn-danger:active:not(:disabled) {
   transform: translateY(1px);
 }
 
@@ -467,14 +502,36 @@ html.motion-on .btn-primary::before {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
+  min-height: 44px;
   background: transparent;
   border: 0;
-  padding: 0;
+  padding: 0 2px;
   color: var(--fg);
   font-weight: 500;
   cursor: pointer;
   text-decoration: none;
+}
+
+.btn-text:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Form Input */
+.input-swiss {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--s-12);
+  border: var(--border-thin) solid var(--border);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.input-swiss[aria-invalid="true"] {
+  border-width: var(--border-med);
+  border-color: var(--danger);
 }
 
 .btn-text::after {
@@ -498,12 +555,12 @@ html.motion-on .btn-text::after {
   transform: scaleX(1);
 }
 
-/* Toggle Chips: 32px tall (44 on coarse touch), 1px border */
+/* Toggle Chips: 44px on mobile/coarse touch, 36px on fine desktop, 1px border */
 .chip-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 32px;
+  min-height: 44px;
   padding: 0 12px;
   border: 1px solid var(--rule-color);
   background: transparent;
@@ -511,6 +568,16 @@ html.motion-on .btn-text::after {
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
+}
+
+.chip-toggle:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--fg) 8%, transparent);
+}
+
+@media (min-width: 1024px) and (pointer: fine) {
+  .chip-toggle {
+    min-height: 36px;
+  }
 }
 
 @media (pointer: coarse) {

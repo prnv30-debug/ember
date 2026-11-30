@@ -26,6 +26,7 @@ export function SettingsView() {
   const [notifStatus, setNotifStatus] = useState<string>(
     typeof Notification !== 'undefined' ? Notification.permission : 'unsupported',
   );
+  const [actionStatus, setActionStatus] = useState<string | null>(null);
 
   const handleToggleNotifications = async () => {
     if (!caps.notifications) {
@@ -56,6 +57,14 @@ export function SettingsView() {
       },
       'clearly-export.json',
     );
+    setActionStatus('Exported clearly-export.json.');
+    window.setTimeout(() => setActionStatus(null), 4000);
+  };
+
+  const handleResetDemo = () => {
+    resetDemoData();
+    setActionStatus('Demo data restored to defaults.');
+    window.setTimeout(() => setActionStatus(null), 4000);
   };
 
   return (
@@ -247,10 +256,23 @@ export function SettingsView() {
               <button type="button" onClick={reopenOnboarding} className="btn-outline btn-sm">
                 Re-run Onboarding
               </button>
-              <button type="button" onClick={resetDemoData} className="btn-outline btn-sm">
+              <button
+                type="button"
+                onClick={handleResetDemo}
+                className="btn-danger btn-sm"
+              >
                 Reset Demo Data
               </button>
             </div>
+
+            {actionStatus && (
+              <div
+                role="status"
+                className="border border-[var(--ink)] bg-[var(--success)] text-[var(--ink)] px-4 py-3 t-small font-semibold"
+              >
+                {actionStatus}
+              </div>
+            )}
 
             <div className="border border-[var(--ink)] bg-[var(--paper)] p-5 space-y-3">
               <p className="t-small">

@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { TRIGGER_META } from '../data/mockData';
 import { computeUrgeForecast, useEmberStore } from '../store/useEmberStore';
 import type { RouteId } from '../types/ember';
@@ -45,6 +45,8 @@ export function AppShell({ children }: AppShellProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [pagerOpen, setPagerOpen] = useState(false);
   const [pulseActive, setPulseActive] = useState(false);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const menuBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const motionEnabled = !settings.reducedMotionOverride;
   const forecast = computeUrgeForecast(urgeLogs, profile.topTriggers);
@@ -81,6 +83,27 @@ export function AppShell({ children }: AppShellProps) {
     const t = window.setTimeout(() => setPulseActive(false), 660);
     return () => window.clearTimeout(t);
   }, [screenPulseTick]);
+
+  useEffect(() => {
+    if (menuOpen) {
+      closeBtnRef.current?.focus();
+    }
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (!menuOpen && !pagerOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (menuOpen) {
+          setMenuOpen(false);
+          menuBtnRef.current?.focus();
+        }
+        if (pagerOpen) setPagerOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen, pagerOpen]);
 
   const navigate = (route: RouteId) => {
     setMenuOpen(false);
@@ -186,6 +209,7 @@ export function AppShell({ children }: AppShellProps) {
           {/* <1200px (Menu) text button */}
           <div className="flex min-[1200px]:hidden col-span-1 md:col-span-4 justify-end items-center gap-3">
             <button
+              ref={menuBtnRef}
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-expanded={menuOpen}
@@ -211,8 +235,12 @@ export function AppShell({ children }: AppShellProps) {
           <div className="flex items-center justify-between h-[48px] border-b border-[var(--ink)] pb-2">
             <BitmapWordmark text="CLEARLY/27" />
             <button
+              ref={closeBtnRef}
               type="button"
-              onClick={() => setMenuOpen(false)}
+              onClick={() => {
+                setMenuOpen(false);
+                menuBtnRef.current?.focus();
+              }}
               className="btn-text t-small"
             >
               (Close)
@@ -297,12 +325,15 @@ export function AppShell({ children }: AppShellProps) {
       )}
 
       {/* Main Content */}
-      <main id="main-content" className="flex-1 w-full">
+      <main
+        id="main-content"
+        className={`flex-1 w-full ${showPreemptiveNudge ? 'pt-11' : ''}`}
+      >
         {children}
       </main>
 
       {/* Bottom-left Section Pager (on Home) + Bottom-right (Top) */}
-      <div className="fixed bottom-4 left-4 right-4 z-40 pointer-events-none flex items-end justify-between">
+      <div className="fixed bottom-4 left-4 right-4 z-40 pointer-events-none flex items-end justify-between safe-bottom">
         <div className="pointer-events-auto relative">
           {activeRoute === 'home' && (
             <>

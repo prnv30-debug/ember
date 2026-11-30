@@ -21,6 +21,7 @@ export function PactView() {
 
   const [copied, setCopied] = useState(false);
   const [newAllyName, setNewAllyName] = useState('');
+  const [allyError, setAllyError] = useState<string | null>(null);
   const [activeMemberId, setActiveMemberId] = useState<string | null>(null);
 
   const handleCopyInvite = async () => {
@@ -34,7 +35,11 @@ export function PactView() {
 
   const handleAddAlly = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newAllyName.trim()) return;
+    if (!newAllyName.trim()) {
+      setAllyError('Enter an ally name before simulating a join.');
+      return;
+    }
+    setAllyError(null);
     simulatePactMemberJoin(newAllyName);
     setNewAllyName('');
   };
@@ -191,19 +196,36 @@ export function PactView() {
             {pactMembers.length < 4 && (
               <form
                 onSubmit={handleAddAlly}
-                className="flex flex-col sm:flex-row gap-2"
+                noValidate
+                className="space-y-2"
               >
-                <input
-                  type="text"
-                  value={newAllyName}
-                  onChange={(e) => setNewAllyName(e.target.value)}
-                  placeholder="Simulate ally joining (name)"
-                  aria-label="Simulate ally joining"
-                  className="flex-1 h-12 px-3 border border-[var(--ink)] bg-[var(--paper)] t-small"
-                />
-                <button type="submit" className="btn-primary">
-                  Simulate Join
-                </button>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="text"
+                    value={newAllyName}
+                    onChange={(e) => {
+                      setNewAllyName(e.target.value);
+                      if (allyError) setAllyError(null);
+                    }}
+                    placeholder="Simulate ally joining (name)"
+                    aria-label="Simulate ally joining"
+                    aria-invalid={Boolean(allyError)}
+                    aria-describedby={allyError ? 'ally-name-error' : undefined}
+                    className="input-swiss flex-1"
+                  />
+                  <button type="submit" className="btn-primary shrink-0">
+                    Simulate Join
+                  </button>
+                </div>
+                {allyError && (
+                  <p
+                    id="ally-name-error"
+                    role="alert"
+                    className="t-micro text-[var(--ink)] bg-[var(--danger)] px-2 py-1 inline-block font-semibold"
+                  >
+                    {allyError}
+                  </p>
+                )}
               </form>
             )}
           </div>
