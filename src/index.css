@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  /* Palette primitives */
   --sodium: #f3acf0;
   --ink: #0a0a0a;
   --paper: #ffffff;
@@ -11,28 +12,60 @@
   --coral: #ff5a5a;
   --mint: #22c98a;
 
+  /* Semantic color tokens (default: sodium surface) */
   --bg: var(--sodium);
+  --surface: var(--paper);
   --fg: var(--ink);
+  --fg-muted: #3d2c3c;
+  --primary: var(--ink);
+  --primary-fg: var(--sodium);
+  --accent: var(--blue);
+  --success: var(--mint);
+  --warning: var(--lavender);
+  --danger: var(--coral);
+  --border: var(--ink);
   --rule: var(--ink);
   --rule-color: var(--ink);
   --focus: var(--ink);
 
+  /* Layout & grid */
   --gutter: 10px;
   --page-margin: 16px;
-  --sec-pad: 64px;
+  --sec-pad: 56px;
   --header-h: 56px;
 
+  /* Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64 */
   --s-4: 4px;
   --s-8: 8px;
+  --s-12: 12px;
   --s-16: 16px;
   --s-24: 24px;
   --s-32: 32px;
   --s-48: 48px;
   --s-64: 64px;
-  --s-96: 96px;
-  --s-128: 128px;
-  --s-160: 160px;
 
+  /* Radius (3 levels, flat Swiss 0px by design) */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+
+  /* Border width (3 levels) */
+  --border-thin: 1px;
+  --border-med: 2px;
+  --border-thick: 3px;
+
+  /* Elevation / shadow (3 levels, flat Swiss none by design) */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+
+  /* Motion: 3 durations + stepped easing */
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 320ms;
+  --ease-main: steps(6);
+
+  /* Type family */
   --font-main: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -40,7 +73,7 @@
   :root {
     --gutter: 12px;
     --page-margin: 20px;
-    --sec-pad: 80px;
+    --sec-pad: 72px;
     --header-h: 64px;
   }
 }
@@ -49,20 +82,25 @@
   :root {
     --gutter: 16px;
     --page-margin: 24px;
-    --sec-pad: 96px;
+    --sec-pad: 88px;
   }
 }
 
 @media (min-width: 1440px) {
   :root {
     --page-margin: 28px;
-    --sec-pad: 128px;
+    --sec-pad: 96px;
   }
 }
 
 [data-surface="sodium"] {
   --bg: var(--sodium);
+  --surface: var(--paper);
   --fg: var(--ink);
+  --fg-muted: #3d2c3c;
+  --primary: var(--ink);
+  --primary-fg: var(--sodium);
+  --border: var(--ink);
   --rule: var(--ink);
   --rule-color: var(--ink);
   --focus: var(--ink);
@@ -72,7 +110,12 @@
 
 [data-surface="paper"] {
   --bg: var(--paper);
+  --surface: var(--paper);
   --fg: var(--ink);
+  --fg-muted: #4a4a4a;
+  --primary: var(--ink);
+  --primary-fg: var(--paper);
+  --border: var(--ink);
   --rule: var(--ink);
   --rule-color: var(--ink);
   --focus: var(--ink);
@@ -82,7 +125,12 @@
 
 [data-surface="ink"] {
   --bg: var(--ink);
+  --surface: #141418;
   --fg: var(--sodium);
+  --fg-muted: #d69cd3;
+  --primary: var(--sodium);
+  --primary-fg: var(--ink);
+  --border: var(--sodium);
   --rule: var(--sodium);
   --rule-color: var(--sodium);
   --focus: var(--sodium);
@@ -171,6 +219,10 @@
 
 .t-num {
   font-variant-numeric: tabular-nums slashed-zero;
+}
+
+.t-muted {
+  color: var(--fg-muted);
 }
 
 /* Swiss 4 / 8 / 12 Column Grid */
@@ -342,7 +394,7 @@
 }
 
 html.motion-on .btn-primary::before {
-  transition: transform 240ms steps(6);
+  transition: transform var(--dur-base) var(--ease-main);
 }
 
 .btn-primary:hover:not(:disabled)::before,
@@ -438,7 +490,7 @@ html.motion-on .btn-primary::before {
 }
 
 html.motion-on .btn-text::after {
-  transition: transform 180ms steps(6);
+  transition: transform var(--dur-fast) var(--ease-main);
 }
 
 .btn-text:hover::after,
@@ -568,7 +620,7 @@ html.motion-on .reveal-text[data-revealed="false"] {
 }
 
 html.motion-on .reveal-text[data-revealed="true"] {
-  animation: wipeLeft 320ms steps(8) forwards;
+  animation: wipeLeft var(--dur-slow) steps(8) forwards;
 }
 
 html.motion-on .reveal-block[data-revealed="false"] {
@@ -577,7 +629,7 @@ html.motion-on .reveal-block[data-revealed="false"] {
 }
 
 html.motion-on .reveal-block[data-revealed="true"] {
-  animation: riseStep 240ms steps(4) forwards;
+  animation: riseStep var(--dur-base) steps(4) forwards;
 }
 
 @keyframes wipeLeft {

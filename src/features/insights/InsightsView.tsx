@@ -84,12 +84,14 @@ export function InsightsView() {
                       const ratio = val / maxCell;
                       const bg =
                         val === 0
-                          ? '#FFFFFF'
+                          ? 'var(--paper)'
                           : ratio > 0.66
-                            ? '#0A0A0A'
+                            ? 'var(--ink)'
                             : ratio > 0.33
-                              ? '#2370E8'
-                              : '#D873B3';
+                              ? 'var(--accent)'
+                              : 'var(--pink)';
+                      const fg =
+                        val > 0 && ratio > 0.33 ? 'var(--paper)' : 'var(--ink)';
                       return (
                         <div
                           key={slot.label}
@@ -98,8 +100,7 @@ export function InsightsView() {
                           className="h-8 border border-[var(--ink)] flex items-center justify-center t-micro t-num"
                           style={{
                             backgroundColor: bg,
-                            color:
-                              val > 0 && ratio > 0.33 ? '#FFFFFF' : '#0A0A0A',
+                            color: fg,
                           }}
                         >
                           {val > 0 ? val : ''}

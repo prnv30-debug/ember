@@ -61,14 +61,21 @@ export function BreathingOrb({
                       ? 7.5
                       : 8.5;
 
+      const styles = getComputedStyle(document.documentElement);
+      const tok = (name: string, fallback: string) =>
+        styles.getPropertyValue(name).trim() || fallback;
+
       const activeAccent =
         phase === 'inhale'
-          ? '#2370E8'
+          ? tok('--blue', '#2370E8')
           : phase === 'hold'
-            ? '#22C98A'
+            ? tok('--mint', '#22C98A')
             : phase === 'exhale'
-              ? '#D873B3'
-              : '#A98BF7';
+              ? tok('--pink', '#D873B3')
+              : tok('--lavender', '#A98BF7');
+
+      const inkColor = tok('--ink', '#0A0A0A');
+      const sodiumColor = tok('--sodium', '#F3ACF0');
 
       for (let y = 0; y < grid; y++) {
         for (let x = 0; x < grid; x++) {
@@ -77,14 +84,16 @@ export function BreathingOrb({
             const isBorder = dist > phaseRadius - 1.2;
             const isCore = dist < 3.5 - syncLevel * 0.5;
             ctx.fillStyle = isBorder
-              ? '#0A0A0A'
+              ? inkColor
               : isCore
-                ? '#F3ACF0'
+                ? sodiumColor
                 : activeAccent;
             ctx.fillRect(x * cell, y * cell, cell - 1, cell - 1);
           } else if ((x + y) % 4 === 0) {
-            ctx.fillStyle = 'rgba(128,128,128,0.18)';
+            ctx.fillStyle = inkColor;
+            ctx.globalAlpha = 0.14;
             ctx.fillRect(x * cell, y * cell, cell - 1, cell - 1);
+            ctx.globalAlpha = 1;
           }
         }
       }
