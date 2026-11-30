@@ -588,12 +588,30 @@ html.motion-on .btn-text::after {
   }
 }
 
+html.motion-on .btn-outline,
+html.motion-on .btn-danger,
+html.motion-on .chip-toggle {
+  transition:
+    background-color var(--dur-fast) var(--ease-main),
+    color var(--dur-fast) var(--ease-main),
+    transform var(--dur-fast) var(--ease-main);
+}
+
 .chip-toggle[aria-pressed="true"] {
   background-color: var(--ink);
   color: var(--paper);
 }
 
-[data-surface="ink"] .chip-toggle[aria-pressed="true"] {
+[data-surface="ink"] html.motion-on .btn-outline,
+html.motion-on .btn-danger,
+html.motion-on .chip-toggle {
+  transition:
+    background-color var(--dur-fast) var(--ease-main),
+    color var(--dur-fast) var(--ease-main),
+    transform var(--dur-fast) var(--ease-main);
+}
+
+.chip-toggle[aria-pressed="true"] {
   background-color: var(--sodium);
   color: var(--ink);
 }

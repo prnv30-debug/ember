@@ -61,11 +61,11 @@ export function ResilienceMeter({ compact = false }: ResilienceMeterProps) {
         </div>
         <div className="grid grid-cols-2 border-t border-[var(--rule-color)] pt-3 gap-3 t-small t-num">
           <div>
-            <span className="t-micro block opacity-75">(Smoke-free)</span>
+            <span className="t-micro block t-muted">(Smoke-free)</span>
             <span>{maskValue(duration.label)}</span>
           </div>
           <div>
-            <span className="t-micro block opacity-75">(Saved)</span>
+            <span className="t-micro block t-muted">(Saved)</span>
             <span>{maskValue(formatCurrency(moneySaved, profile.currency))}</span>
           </div>
         </div>

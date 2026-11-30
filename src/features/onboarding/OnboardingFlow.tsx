@@ -135,7 +135,7 @@ export function OnboardingFlow() {
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full h-11 px-3 border border-[var(--ink)] bg-[var(--paper)] t-small"
+                    className="input-swiss"
                   />
                 </label>
                 <label className="space-y-1 t-micro block">
@@ -144,7 +144,7 @@ export function OnboardingFlow() {
                     type="date"
                     value={quitDateInput}
                     onChange={(e) => setQuitDateInput(e.target.value)}
-                    className="w-full h-11 px-3 border border-[var(--ink)] bg-[var(--paper)] t-small"
+                    className="input-swiss"
                   />
                 </label>
               </div>
@@ -203,7 +203,7 @@ export function OnboardingFlow() {
                     type="text"
                     value={rewardGoalName}
                     onChange={(e) => setRewardGoalName(e.target.value)}
-                    className="w-full h-11 px-3 border border-[var(--ink)] bg-[var(--paper)] t-small"
+                    className="input-swiss"
                   />
                 </label>
                 <label className="space-y-1 t-micro block">

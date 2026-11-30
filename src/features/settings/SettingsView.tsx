@@ -82,7 +82,7 @@ export function SettingsView() {
             <div className="py-4 border-b border-[var(--ink)] flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="t-small font-semibold">Stepped Motion</p>
-                <p className="t-micro opacity-80">
+                <p className="t-micro t-muted">
                   Controls stepped transitions, pixel trail, and route wipe.
                 </p>
               </div>
@@ -104,7 +104,7 @@ export function SettingsView() {
             <div className="py-4 border-b border-[var(--ink)] flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="t-small font-semibold">Haptic Feedback</p>
-                <p className="t-micro opacity-80">
+                <p className="t-micro t-muted">
                   {caps.vibration
                     ? 'Vibration supported with screen-pulse fallback.'
                     : 'Vibration unsupported — screen-pulse border fallback active.'}
@@ -126,7 +126,7 @@ export function SettingsView() {
             <div className="py-4 border-b border-[var(--ink)] flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="t-small font-semibold">Soft Web Audio Tone</p>
-                <p className="t-micro opacity-80">
+                <p className="t-micro t-muted">
                   Muted by default. Gentle sine cues during Surf phases.
                 </p>
               </div>
