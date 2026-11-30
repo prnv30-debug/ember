@@ -28,7 +28,7 @@ export class ErrorBoundary extends Component<
   }
 
   componentDidCatch(error: Error, info: ErrorInfo): void {
-    console.error(`[Ember ErrorBoundary:${this.props.routeName ?? 'app'}]`, error, info);
+    console.error(`[Clearly ErrorBoundary:${this.props.routeName ?? 'app'}]`, error, info);
   }
 
   private handleRecover = () => {

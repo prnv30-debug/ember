@@ -162,7 +162,7 @@ export function HomeView() {
             </RevealText>
             <RevealBlock>
               <p className="t-body">
-                Ember pairs stepped 4·2·6 breathing with physical 60-second ritual substitutes and a 2–4 person Pocket Pact. Slips trim your Resilience Meter slightly and arm a comeback bonus instead of wiping your work to zero.
+                Clearly pairs stepped 4·2·6 breathing with physical 60-second ritual substitutes and a 2–4 person Pocket Pact. Slips trim your Resilience Meter slightly and arm a comeback bonus instead of wiping your work to zero.
               </p>
             </RevealBlock>
           </div>
@@ -442,7 +442,7 @@ export function HomeView() {
             <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-[var(--ink)]">
               {[
                 { id: 'free', name: 'Free Core', price: '$0', desc: 'SOS Surf, 3 swaps, 1 Pocket Pact.' },
-                { id: 'plus', name: 'Ember Plus', price: '$4/mo', desc: 'Unlimited swaps, predictive weather, custom pulse.' },
+                { id: 'plus', name: 'Clearly Plus', price: '$4/mo', desc: 'Unlimited swaps, predictive weather, custom pulse.' },
                 { id: 'pact_pass', name: 'Pact Pass', price: '$7/mo', desc: 'Shared Plus tools for up to 4 pact members.' },
               ].map((p) => (
                 <div

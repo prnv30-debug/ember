@@ -1,6 +1,6 @@
-# Ember — Calm Urge Regulation PWA
+# Clearly — Calm Urge Regulation PWA
 
-Ember is a mobile-first, installable Progressive Web App (PWA) for smoking cessation built around **zero-shame progress**: regulating cravings in the moment, swapping the smoking ritual, and sharing quiet accountability with a 2–4 person Pocket Pact.
+Clearly is a mobile-first, installable Progressive Web App (PWA) for smoking cessation built around **zero-shame progress**: regulating cravings in the moment, swapping the smoking ritual, and sharing quiet accountability with a 2–4 person Pocket Pact.
 
 ## Stack
 
@@ -50,4 +50,4 @@ npm run preview
 
 ## Medical Disclaimer
 
-Ember provides behavioral self-regulation tools and is not a medical device or substitute for clinical smoking cessation care. Links to national and international quitlines (`1-800-QUIT-NOW`, `smokefree.gov`, `findahelpline.com`) are available in Onboarding and Settings.
+Clearly provides behavioral self-regulation tools and is not a medical device or substitute for clinical smoking cessation care. Links to national and international quitlines (`1-800-QUIT-NOW`, `smokefree.gov`, `findahelpline.com`) are available in Onboarding and Settings.

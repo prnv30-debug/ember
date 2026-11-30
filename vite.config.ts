@@ -11,8 +11,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['ember-icon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Ember — Calm Urge Regulation',
-        short_name: 'Ember',
+        name: 'Clearly — Calm Urge Regulation',
+        short_name: 'Clearly',
         description:
           'Regulate urges in the moment, swap the smoking ritual, and build resilience with a trusted pocket pact.',
         theme_color: '#F3ACF0',

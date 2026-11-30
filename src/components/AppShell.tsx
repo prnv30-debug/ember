@@ -64,7 +64,7 @@ export function AppShell({ children }: AppShellProps) {
       !preemptiveBannerDismissed
     ) {
       sendSafeNotification(
-        'EMBER · 10-minute Urge Weather',
+        'CLEARLY · 10-minute Urge Weather',
         `${forecast.windowLabel}. Prep a 60s swap.`,
       );
     }
@@ -133,10 +133,10 @@ export function AppShell({ children }: AppShellProps) {
             <button
               type="button"
               onClick={() => navigate('home')}
-              aria-label="EMBER/27 Front Page"
+              aria-label="CLEARLY/27 Front Page"
               className="bg-transparent border-0 p-0 cursor-pointer text-[var(--fg)] touch-min flex items-center"
             >
-              <BitmapWordmark text="EMBER/27" />
+              <BitmapWordmark text="CLEARLY/27" />
             </button>
           </div>
 
@@ -209,7 +209,7 @@ export function AppShell({ children }: AppShellProps) {
           className="fixed inset-0 z-[100] flex flex-col justify-between p-4 sm:p-6 overflow-y-auto"
         >
           <div className="flex items-center justify-between h-[48px] border-b border-[var(--ink)] pb-2">
-            <BitmapWordmark text="EMBER/27" />
+            <BitmapWordmark text="CLEARLY/27" />
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
@@ -350,9 +350,9 @@ export function AppShell({ children }: AppShellProps) {
         <div className="grid-swiss gap-y-12">
           <div className="col-full">
             <BitmapWordmark
-              text="EMBER/27"
+              text="CLEARLY/27"
               fullWidth
-              label="EMBER/27 full-width wordmark"
+              label="CLEARLY/27 full-width wordmark"
             />
           </div>
 
@@ -495,7 +495,7 @@ export function AppShell({ children }: AppShellProps) {
             <span>
               Behavioral urge-regulation companion. Local-only storage; not medical advice.
             </span>
-            <span className="t-num">Developed by Pranav · © 2026 ember · v2.0</span>
+            <span className="t-num">Developed by Pranav · © 2026 clearly · v2.0</span>
           </div>
         </div>
       </footer>

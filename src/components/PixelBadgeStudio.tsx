@@ -112,7 +112,7 @@ export function PixelBadgeStudio() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'ember-badge-16x16.svg';
+    a.download = 'clearly-badge-16x16.svg';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

@@ -54,7 +54,7 @@ export function SettingsView() {
         swapStats: store.swapStats,
         collectibles: store.collectibles,
       },
-      'ember-export.json',
+      'clearly-export.json',
     );
   };
 
@@ -183,7 +183,7 @@ export function SettingsView() {
             <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-[var(--ink)]">
               {[
                 { id: 'free' as const, name: 'Free Core', price: '$0', desc: 'SOS Surf, 3 swaps, 1 pact.' },
-                { id: 'plus' as const, name: 'Ember Plus', price: '$4/mo', desc: 'Unlimited swaps, predictive weather, custom pulse.' },
+                { id: 'plus' as const, name: 'Clearly Plus', price: '$4/mo', desc: 'Unlimited swaps, predictive weather, custom pulse.' },
                 { id: 'pact_pass' as const, name: 'Pact Pass', price: '$7/mo', desc: 'Shared Plus plan for 4 pact allies.' },
               ].map((plan) => {
                 const active = tier === plan.id;
@@ -254,7 +254,7 @@ export function SettingsView() {
 
             <div className="border border-[var(--ink)] bg-[var(--paper)] p-5 space-y-3">
               <p className="t-small">
-                <strong>Medical Disclaimer:</strong> Ember is a behavioral urge-regulation tool and is not medical advice or a substitute for clinical cessation care.
+                <strong>Medical Disclaimer:</strong> Clearly is a behavioral urge-regulation tool and is not medical advice or a substitute for clinical cessation care.
               </p>
               <ul className="space-y-1.5 t-small">
                 {QUITLINE_RESOURCES.map((res) => (

@@ -9,7 +9,7 @@ interface BitmapWordmarkProps {
 }
 
 export function BitmapWordmark({
-  text = 'EMBER/27',
+  text = 'CLEARLY/27',
   className = '',
   fullWidth = false,
   label,

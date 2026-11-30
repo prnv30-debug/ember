@@ -88,7 +88,7 @@ export function OnboardingFlow() {
 
   const handleCopyInvite = async () => {
     const ok = await safeCopyText(
-      `Join my EMBER Pocket Pact with code ${pactInviteCode}`,
+      `Join my CLEARLY Pocket Pact with code ${pactInviteCode}`,
     );
     if (ok) {
       setCopiedCode(true);
@@ -100,7 +100,7 @@ export function OnboardingFlow() {
     <div data-surface="sodium" className="min-h-[100dvh] w-full py-8">
       <div className="grid-swiss gap-y-8">
         <header className="col-full flex items-center justify-between border-b border-[var(--ink)] pb-4">
-          <BitmapWordmark text="EMBER/27" />
+          <BitmapWordmark text="CLEARLY/27" />
           <span className="t-micro t-num">
             (Step {step + 1}/{totalSteps})
           </span>
@@ -329,7 +329,7 @@ export function OnboardingFlow() {
                   onClick={() => handleFinish(false)}
                   className="btn-primary btn-sm"
                 >
-                  Enter EMBER
+                  Enter CLEARLY
                 </button>
               )}
             </div>
